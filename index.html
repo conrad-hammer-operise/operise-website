@@ -1,894 +1,362 @@
 <!DOCTYPE html>
 <html lang="da">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Operise — AI Automatisering for Virksomheder</title>
-    <meta name="description" content="Operise hjælper danske virksomheder med at implementere AI-automatisering der sparer tid, reducerer fejl og frigør ressourcer.">
-    <meta name="keywords" content="AI automatisering, AI bureau, AI kurser, dansk AI, virksomheds AI, AI konsulent Danmark">
-    <meta property="og:title" content="Operise — AI Automatisering for Virksomheder">
-    <meta property="og:description" content="Vi hjælper danske virksomheder med at implementere AI-automatisering. Kurser, rådgivning og implementering.">
-    <meta property="og:image" content="Logo.png">
-    <meta property="og:type" content="website">
-    <link rel="icon" type="image/png" href="Logo.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operise — Først regnestykket. Så løsningen.</title>
+<meta name="description" content="Vi bruger 45 minutter på jeres forretning og kommer tilbage med en prototype på det, der kan automatiseres. AI-afdækning for danske virksomheder.">
+<meta name="keywords" content="AI afdækning, AI automatisering, AI konsulent Danmark, AI til virksomheder">
+<meta property="og:title" content="Operise — Først regnestykket. Så løsningen.">
+<meta property="og:description" content="Vi bruger 45 minutter på jeres forretning og kommer tilbage med en prototype på det, der kan automatiseres.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="da_DK">
+<meta property="og:url" content="https://operise.dk">
+<link rel="canonical" href="https://operise.dk">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 
-    <!-- Google Analytics (GA4) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7KXXD96JQN"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-7KXXD96JQN');
-    </script>
+<!-- Cookieboks (Cookiebot). Skal staa som det FOERSTE script i <head> — ellers
+     naar noget andet at koere, inden den besoegende er blevet spurgt. -->
+<script id="Cookiebot" src="https://consent.cookiebot.com/uc.js"
+        data-cbid="6026e62b-b765-4c99-818a-21d9ed603ac8" data-blockingmode="auto"
+        type="text/javascript"></script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- Google Analytics (GA4).
+     type="text/plain" betyder at browseren IKKE koerer koden. Cookiebot taender
+     den, i det sekund den besoegende siger ja til statistik — og kun da.
+     Er Cookiebot ikke sat op endnu, sker der bare ingenting: ingen taelling,
+     ingen cookies. Det er den rigtige tilstand at staa i imens.
+     Fjern ALDRIG type="text/plain" uden at der er en cookieboks paa siden. -->
+<script type="text/plain" data-cookieconsent="statistics" async
+        src="https://www.googletagmanager.com/gtag/js?id=G-7KXXD96JQN"></script>
+<script type="text/plain" data-cookieconsent="statistics">
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7KXXD96JQN');
+</script>
 
-    <style>
-        :root {
-            --bg-deepest: #060d18;
-            --bg-section: #0a1628;
-            --bg-surface: #0f1d32;
-            --border: rgba(255, 255, 255, 0.06);
-            --border-accent: rgba(74, 142, 255, 0.25);
-            --amber: #4a8eff;
-            --amber-hover: #6ba3ff;
-            --amber-soft: rgba(74, 142, 255, 0.08);
-            --amber-border: rgba(74, 142, 255, 0.12);
-            --text-primary: #c8cfd8;
-            --text-heading: #f0f2f5;
-            --text-muted: #8B919A;
-            --green: #4AC882;
-            --green-soft: rgba(74, 200, 130, 0.1);
-            --font-display: 'Instrument Serif', Georgia, serif;
-            --font-body: 'Inter', system-ui, sans-serif;
-            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-            --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; font-size: 16px; overflow-x: hidden; }
-        body {
-            font-family: var(--font-body); background: var(--bg-deepest);
-            color: var(--text-primary); line-height: 1.7; overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        body::after {
-            content: '';
-            position: fixed; inset: 0;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-            opacity: 0.03;
-            pointer-events: none;
-            z-index: 9999;
-        }
-
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: var(--bg-deepest); }
-        ::-webkit-scrollbar-thumb { background: #1c3054; border-radius: 3px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--amber); }
-
-        .section-divider {
-            height: 1px; border: none; margin: 0;
-            background: linear-gradient(90deg, transparent, rgba(74, 142, 255, 0.25), transparent);
-        }
-
-        /* ===================== NAVIGATION ===================== */
-        .nav {
-            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-            padding: 1.1rem 2.5rem; display: flex; align-items: center;
-            justify-content: space-between; transition: all 0.4s var(--ease-smooth);
-            background: transparent;
-        }
-        .nav.scrolled {
-            background: rgba(6, 13, 24, 0.9); backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border-bottom: 1px solid var(--amber-border); padding: 0.7rem 2.5rem;
-        }
-        .nav-logo { display: flex; align-items: center; text-decoration: none; }
-        .nav-logo img { height: 44px; width: auto; transition: height 0.3s; }
-        .nav.scrolled .nav-logo img { height: 36px; }
-        .nav-links { display: flex; align-items: center; gap: 2.25rem; list-style: none; }
-        .nav-links a {
-            color: var(--text-muted); text-decoration: none; font-size: 0.85rem;
-            font-weight: 500; letter-spacing: 0.02em; transition: color 0.3s; position: relative;
-            cursor: pointer;
-        }
-        .nav-links a::after {
-            content: ''; position: absolute; bottom: -4px; left: 0; width: 0;
-            height: 1px; background: var(--amber); transition: width 0.3s var(--ease-out);
-        }
-        .nav-links a:hover { color: var(--text-heading); }
-        .nav-links a:hover::after { width: 100%; }
-        .nav-right { display: flex; align-items: center; gap: 1.25rem; }
-        .lang-toggle {
-            display: flex; background: rgba(255,255,255,0.04); border-radius: 20px;
-            padding: 2px; border: 1px solid rgba(255,255,255,0.07);
-        }
-        .lang-btn {
-            padding: 0.3rem 0.7rem; border: none; background: none; color: var(--text-muted);
-            font-family: var(--font-body); font-size: 0.78rem; font-weight: 600;
-            cursor: pointer; border-radius: 18px; transition: all 0.3s; letter-spacing: 0.05em;
-        }
-        .lang-btn.active { background: var(--amber); color: #fff; }
-        .btn-demo {
-            display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.4rem;
-            background: var(--amber); color: #fff; border: none; border-radius: 8px;
-            font-family: var(--font-body); font-size: 0.85rem; font-weight: 600;
-            cursor: pointer; text-decoration: none; transition: all 0.3s var(--ease-out);
-        }
-        .btn-demo:hover {
-            background: var(--amber-hover); transform: translateY(-1px);
-            box-shadow: 0 8px 30px rgba(74, 142, 255, 0.25);
-        }
-        .btn-demo svg { width: 14px; height: 14px; transition: transform 0.3s; }
-        .btn-demo:hover svg { transform: translateX(3px); }
-        .mobile-toggle { display: none; background: none; border: none; cursor: pointer; padding: 0.5rem; }
-        .mobile-toggle span {
-            display: block; width: 22px; height: 2px; background: var(--text-primary);
-            margin: 5px 0; transition: all 0.3s; border-radius: 1px;
-        }
-
-        /* ===================== HERO ===================== */
-        .hero {
-            position: relative; min-height: 100vh; display: flex; align-items: center;
-            justify-content: center; overflow: hidden; padding: 8rem 2rem 5rem;
-        }
-        .hero-content { position: relative; z-index: 2; text-align: center; max-width: 880px; }
-        .hero-badge {
-            display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 1.1rem;
-            background: var(--amber-soft); border: 1px solid var(--amber-border);
-            border-radius: 100px; font-size: 0.8rem; font-weight: 500; color: var(--amber);
-            margin-bottom: 2rem; letter-spacing: 0.03em;
-            animation: fadeSlideUp 0.8s var(--ease-out) both;
-        }
-        .hero-badge .pulse {
-            width: 6px; height: 6px; background: var(--amber); border-radius: 50%;
-            animation: pulse 2s ease-in-out infinite;
-        }
-        .hero-title {
-            font-family: var(--font-display); font-size: clamp(2.8rem, 6vw, 4.8rem);
-            line-height: 1.08; color: var(--text-heading); margin-bottom: 1.5rem;
-            font-weight: 400; animation: fadeSlideUp 0.8s var(--ease-out) 0.1s both;
-        }
-        .hero-title em { font-style: italic; color: var(--amber); }
-        .hero-subtitle {
-            font-size: clamp(1.02rem, 1.8vw, 1.15rem); color: var(--text-muted);
-            max-width: 620px; margin: 0 auto 2.5rem; line-height: 1.8; font-weight: 300;
-            animation: fadeSlideUp 0.8s var(--ease-out) 0.2s both;
-        }
-        .hero-actions {
-            display: flex; align-items: center; justify-content: center; gap: 1rem;
-            animation: fadeSlideUp 0.8s var(--ease-out) 0.3s both;
-        }
-        .btn-primary {
-            display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.85rem 2rem;
-            background: var(--amber); color: #fff; border: none; border-radius: 10px;
-            font-family: var(--font-body); font-size: 1rem; font-weight: 600;
-            cursor: pointer; text-decoration: none; transition: all 0.3s var(--ease-out);
-        }
-        .btn-primary:hover {
-            background: var(--amber-hover); transform: translateY(-2px);
-            box-shadow: 0 12px 40px rgba(74, 142, 255, 0.3);
-        }
-        .btn-primary svg { width: 16px; height: 16px; transition: transform 0.3s; }
-        .btn-primary:hover svg { transform: translateX(3px); }
-        .btn-secondary {
-            display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.85rem 2rem;
-            background: transparent; color: var(--text-primary);
-            border: 1px solid rgba(255,255,255,0.1); border-radius: 10px;
-            font-family: var(--font-body); font-size: 1rem; font-weight: 500;
-            cursor: pointer; text-decoration: none; transition: all 0.3s var(--ease-out);
-        }
-        .btn-secondary:hover {
-            border-color: var(--border-accent); background: var(--amber-soft); color: #fff;
-        }
-        .hero-stats {
-            display: flex; justify-content: center; gap: 3.5rem; margin-top: 4rem;
-            padding-top: 3rem; border-top: 1px solid rgba(255,255,255,0.05);
-            animation: fadeSlideUp 0.8s var(--ease-out) 0.5s both;
-        }
-        .stat { text-align: center; }
-        .stat-value {
-            font-family: var(--font-display); font-size: 1.1rem; color: var(--amber);
-            font-style: italic;
-        }
-
-        /* ===================== SECTIONS SHARED ===================== */
-        .section { padding: 7rem 2rem; position: relative; }
-        .section-container { max-width: 1100px; margin: 0 auto; }
-        .section-label {
-            font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.16em;
-            color: var(--amber); font-weight: 600; margin-bottom: 1rem;
-        }
-        .section-title {
-            font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem);
-            color: var(--text-heading); line-height: 1.15; margin-bottom: 1.25rem;
-        }
-        .section-title em { font-style: italic; color: var(--amber); }
-        .section-desc {
-            font-size: 1.02rem; color: var(--text-muted); max-width: 580px;
-            line-height: 1.8; font-weight: 300;
-        }
-        .reveal {
-            opacity: 0; transform: translateY(30px);
-            transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
-        }
-        .reveal.visible { opacity: 1; transform: translateY(0); }
-
-        /* ===================== ABOUT ===================== */
-        #about { background: var(--bg-section); }
-        .about-grid {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
-            align-items: center; margin-top: 3rem;
-        }
-        .about-visual { display: flex; align-items: center; justify-content: center; }
-        .about-logo-wrap {
-            width: 340px; height: 340px; border-radius: 50%;
-            background: radial-gradient(circle at 30% 30%, var(--bg-surface), var(--bg-deepest));
-            border: 1px solid var(--amber-border);
-            display: flex; align-items: center; justify-content: center;
-            position: relative;
-        }
-        .about-logo-wrap::before {
-            content: ''; position: absolute; inset: -18px; border-radius: 50%;
-            border: 1px solid rgba(74, 142, 255, 0.06);
-        }
-        .about-logo-wrap::after {
-            content: ''; position: absolute; inset: -36px; border-radius: 50%;
-            border: 1px dashed rgba(74, 142, 255, 0.04);
-        }
-        .about-logo-wrap img { height: 80px; width: auto; opacity: 0.9; }
-        .about-features { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
-        .about-feature { display: flex; gap: 1rem; align-items: flex-start; }
-        .about-feature-icon {
-            flex-shrink: 0; width: 40px; height: 40px; background: var(--amber-soft);
-            border: 1px solid var(--amber-border); border-radius: 10px;
-            display: flex; align-items: center; justify-content: center;
-        }
-        .about-feature-icon svg { width: 18px; height: 18px; stroke: var(--amber); fill: none; stroke-width: 1.8; }
-        .about-feature h4 { color: var(--text-heading); font-size: 0.93rem; font-weight: 600; margin-bottom: 0.15rem; }
-        .about-feature p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.65; font-weight: 300; }
-
-        /* ===================== SERVICES ===================== */
-        #services { background: var(--bg-deepest); }
-        .services-header { text-align: center; margin-bottom: 3.5rem; }
-        .services-header .section-desc { margin: 0 auto; }
-        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
-        .service-card {
-            background: linear-gradient(145deg, rgba(15, 29, 50, 0.8), rgba(14, 17, 23, 0.6));
-            border: 1px solid var(--border); border-radius: 16px;
-            padding: 2rem; transition: all 0.4s var(--ease-out);
-            position: relative; overflow: hidden; cursor: pointer;
-        }
-        .service-card::before {
-            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
-            background: linear-gradient(90deg, transparent, var(--amber), transparent);
-            opacity: 0; transition: opacity 0.4s;
-        }
-        .service-card:hover {
-            border-color: var(--border-accent); transform: translateY(-4px);
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-        }
-        .service-card:hover::before { opacity: 1; }
-        .service-icon {
-            width: 50px; height: 50px; background: var(--amber-soft);
-            border: 1px solid var(--amber-border); border-radius: 13px;
-            display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem;
-        }
-        .service-icon svg { width: 22px; height: 22px; stroke: var(--amber); fill: none; stroke-width: 1.8; }
-        .service-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--text-heading); margin-bottom: 0.5rem; }
-        .service-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; font-weight: 300; }
-        .service-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.2rem; }
-        .service-tag {
-            padding: 0.22rem 0.6rem; background: var(--amber-soft);
-            border: 1px solid var(--amber-border); border-radius: 6px;
-            font-size: 0.68rem; color: var(--amber); font-weight: 500; letter-spacing: 0.02em;
-        }
-
-        /* ===================== HOW IT WORKS ===================== */
-        #process { background: var(--bg-section); }
-        .how-header { text-align: center; margin-bottom: 4rem; }
-        .how-header .section-desc { margin: 0 auto; }
-        .how-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; position: relative; }
-        .how-steps::before {
-            content: ''; position: absolute; top: 40px; left: 16%; right: 16%; height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(74, 142, 255, 0.2), rgba(74, 142, 255, 0.2), transparent);
-        }
-        .how-step { text-align: center; position: relative; }
-        .step-num {
-            width: 52px; height: 52px; background: var(--bg-section); border: 2px solid var(--border-accent);
-            border-radius: 50%; display: flex; align-items: center; justify-content: center;
-            font-family: var(--font-display); font-size: 1.3rem; color: var(--amber);
-            margin: 0 auto 1.5rem; position: relative; z-index: 2;
-        }
-        .how-step h3 { font-size: 1.1rem; color: var(--text-heading); font-weight: 700; margin-bottom: 0.5rem; }
-        .how-step p {
-            font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; font-weight: 300;
-            max-width: 280px; margin: 0 auto;
-        }
-
-        /* ===================== COURSES ===================== */
-        #courses { background: var(--bg-deepest); }
-        .courses-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
-        .courses-visual { display: flex; justify-content: center; }
-        .courses-icon-wrap {
-            width: 240px; height: 240px; border-radius: 24px;
-            background: linear-gradient(145deg, var(--bg-surface), var(--bg-deepest));
-            border: 1px solid var(--amber-border);
-            display: flex; align-items: center; justify-content: center;
-            position: relative;
-        }
-        .courses-icon-wrap svg { width: 64px; height: 64px; stroke: var(--amber); fill: none; stroke-width: 1.2; }
-        .courses-icon-wrap::before {
-            content: ''; position: absolute; inset: -12px; border-radius: 30px;
-            border: 1px solid rgba(74, 142, 255, 0.06);
-        }
-        .courses-points { display: flex; flex-direction: column; gap: 1.4rem; margin-top: 2rem; }
-        .courses-point { display: flex; gap: 1rem; align-items: flex-start; }
-        .courses-check {
-            flex-shrink: 0; width: 24px; height: 24px; background: var(--amber-soft);
-            border: 1px solid var(--amber-border); border-radius: 50%;
-            display: flex; align-items: center; justify-content: center; margin-top: 0.1rem;
-        }
-        .courses-check svg { width: 12px; height: 12px; stroke: var(--amber); fill: none; stroke-width: 2.5; }
-        .courses-point h4 { color: var(--text-heading); font-size: 0.93rem; font-weight: 600; margin-bottom: 0.12rem; }
-        .courses-point p { font-size: 0.84rem; color: var(--text-muted); line-height: 1.65; font-weight: 300; }
-        .btn-courses {
-            display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.6rem;
-            background: transparent; color: var(--amber);
-            border: 1px solid var(--border-accent); border-radius: 10px;
-            font-family: var(--font-body); font-size: 0.9rem; font-weight: 600;
-            cursor: pointer; text-decoration: none; transition: all 0.3s var(--ease-out);
-            margin-top: 2rem;
-        }
-        .btn-courses:hover {
-            background: var(--amber-soft); border-color: var(--amber);
-        }
-        .btn-courses svg { width: 14px; height: 14px; transition: transform 0.3s; }
-        .btn-courses:hover svg { transform: translateX(3px); }
-
-        /* ===================== CONTACT ===================== */
-        #kontakt { background: var(--bg-section); position: relative; overflow: hidden; }
-        .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
-        .contact-form-wrap {
-            background: linear-gradient(145deg, rgba(15, 29, 50, 0.5), rgba(6, 13, 24, 0.8));
-            border: 1px solid var(--border); border-radius: 20px; padding: 2.5rem;
-        }
-        .form-group { margin-bottom: 1.2rem; }
-        .form-group label {
-            display: block; font-size: 0.78rem; font-weight: 600;
-            color: var(--text-primary); margin-bottom: 0.35rem; letter-spacing: 0.03em;
-        }
-        .form-group input, .form-group textarea {
-            width: 100%; padding: 0.72rem 1rem; background: rgba(255,255,255,0.03);
-            border: 1px solid var(--border); border-radius: 10px;
-            color: var(--text-heading); font-family: var(--font-body); font-size: 0.88rem;
-            transition: all 0.3s; outline: none;
-        }
-        .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(234, 237, 242, 0.25); }
-        .form-group input:focus, .form-group textarea:focus {
-            border-color: var(--amber); background: rgba(74, 142, 255, 0.04);
-            box-shadow: 0 0 0 3px rgba(74, 142, 255, 0.08);
-        }
-        .form-group textarea { resize: vertical; min-height: 90px; }
-        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-        .btn-submit {
-            width: 100%; padding: 0.85rem; background: var(--amber); color: #fff;
-            border: none; border-radius: 10px; font-family: var(--font-body);
-            font-size: 0.95rem; font-weight: 600; cursor: pointer;
-            transition: all 0.3s var(--ease-out); margin-top: 0.5rem;
-            display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-        }
-        .btn-submit:hover {
-            background: var(--amber-hover); transform: translateY(-1px);
-            box-shadow: 0 8px 30px rgba(74, 142, 255, 0.25);
-        }
-        .btn-submit svg { width: 16px; height: 16px; transition: transform 0.3s; }
-        .btn-submit:hover svg { transform: translateX(3px); }
-        .contact-info h3 {
-            font-family: var(--font-display); font-size: 1.5rem;
-            color: var(--text-heading); margin-top: 2rem; margin-bottom: 0.7rem;
-        }
-        .contact-info p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; font-weight: 300; }
-        .contact-perks { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
-        .contact-perk {
-            display: flex; align-items: center; gap: 0.75rem;
-            font-size: 0.88rem; color: var(--text-primary); font-weight: 400;
-        }
-        .contact-perk .perk-icon {
-            width: 32px; height: 32px; background: var(--amber-soft); border-radius: 8px;
-            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-        }
-        .contact-perk .perk-icon svg { width: 16px; height: 16px; stroke: var(--amber); fill: none; stroke-width: 1.8; }
-        .form-success { display: none; text-align: center; padding: 2rem 1rem; }
-        .form-success.show { display: block; }
-        .form-success svg { width: 48px; height: 48px; stroke: var(--green); fill: none; stroke-width: 1.5; margin-bottom: 1rem; }
-        .form-success h3 { font-family: var(--font-display); font-size: 1.5rem; color: var(--text-heading); margin-bottom: 0.5rem; }
-        .form-success p { font-size: 0.9rem; color: var(--text-muted); font-weight: 300; }
-
-        /* ===================== FOOTER ===================== */
-        .footer {
-            background: var(--bg-deepest); border-top: 1px solid rgba(255,255,255,0.04);
-            padding: 3rem 2rem 2rem;
-        }
-        .footer-inner {
-            max-width: 1100px; margin: 0 auto; display: flex;
-            justify-content: space-between; align-items: center;
-        }
-        .footer-logo { display: flex; align-items: center; }
-        .footer-logo img { height: 36px; }
-        .footer-copy { font-size: 0.78rem; color: rgba(234, 237, 242, 0.35); }
-        .footer-links { display: flex; gap: 1.5rem; }
-        .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 0.78rem; transition: color 0.3s; cursor: pointer; }
-        .footer-links a:hover { color: var(--amber); }
-
-        /* ===================== ANIMATIONS ===================== */
-        @keyframes fadeSlideUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes pulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.5; transform: scale(1.6); }
-        }
-
-        /* ===================== RESPONSIVE ===================== */
-        @media (max-width: 968px) {
-            .nav-links { display: none; }
-            .mobile-toggle { display: block; }
-            .about-grid, .courses-layout, .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; }
-            .about-visual { order: -1; }
-            .courses-visual { order: -1; }
-            .services-grid { grid-template-columns: 1fr 1fr; }
-            .how-steps::before { display: none; }
-            .form-row { grid-template-columns: 1fr; }
-            .hero-stats { gap: 2rem; }
-            .nav { padding: 0.9rem 1.5rem; }
-        }
-        @media (max-width: 640px) {
-            .section { padding: 4.5rem 1.25rem; }
-            .hero { padding: 6.5rem 1.25rem 3rem; }
-            .services-grid { grid-template-columns: 1fr; }
-            .how-steps { grid-template-columns: 1fr; gap: 2.5rem; }
-            .hero-actions { flex-direction: column; }
-            .hero-stats { flex-direction: column; gap: 1.2rem; }
-            .footer-inner { flex-direction: column; gap: 1.5rem; text-align: center; }
-            .contact-form-wrap { padding: 1.5rem; }
-        }
-        .mobile-nav {
-            position: fixed; inset: 0; background: rgba(6, 13, 24, 0.97);
-            backdrop-filter: blur(20px); z-index: 999;
-            display: flex; flex-direction: column; align-items: center;
-            justify-content: center; gap: 2rem;
-            opacity: 0; pointer-events: none; transition: opacity 0.3s;
-        }
-        .mobile-nav.open { opacity: 1; pointer-events: all; }
-        .mobile-nav a {
-            font-family: var(--font-display); font-size: 1.8rem;
-            color: var(--text-heading); text-decoration: none; transition: color 0.3s;
-            cursor: pointer;
-        }
-        .mobile-nav a:hover { color: var(--amber); }
-        .mobile-nav-close {
-            position: absolute; top: 1.5rem; right: 1.5rem; background: none;
-            border: none; color: var(--text-muted); font-size: 2rem; cursor: pointer;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
-            .reveal { opacity: 1; transform: none; }
-        }
-    </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- ==================== NAVIGATION ==================== -->
+<a class="spring" href="#indhold">Spring til indhold</a>
 
-<nav class="nav" id="nav">
-    <a href="#" class="nav-logo"><img src="Logo.png" alt="Operise"></a>
-    <ul class="nav-links">
-        <li><a href="#about" data-dk="Om os" data-en="About">Om os</a></li>
-        <li><a href="#services" data-dk="Services" data-en="Services">Services</a></li>
-        <li><a href="#process" data-dk="Processen" data-en="Process">Processen</a></li>
-        <li><a href="#courses" data-dk="Kurser" data-en="Courses">Kurser</a></li>
+<nav class="nav">
+  <div class="wrap">
+    <a class="navlogo" href="index.html" aria-label="Operise, forside">
+      <svg viewBox="0 0 200 200" role="img" aria-hidden="true">
+        <g transform="translate(11.74 13.21) scale(0.9044)">
+          <path fill="#F0F2F5" d="M 30 74 h 62 a 8 8 0 0 1 8 8 v 32 a 8 8 0 0 0 8 8 h 34 a 8 8 0 0 1 8 8 v 42 a 8 8 0 0 1 -8 8 h -112 a 8 8 0 0 1 -8 -8 v -90 a 8 8 0 0 1 8 -8 Z"/>
+          <rect x="108" y="16" width="62" height="50" rx="8" fill="#4A8EFF" transform="rotate(-8 139 41)"/>
+        </g>
+      </svg>
+      <span>Operise</span>
+    </a>
+    <ul class="navlinks">
+      <li><a href="#timen">Sådan foregår det</a></li>
+      <li><a href="om-os.html">Om os</a></li>
+      <li><a href="#spoergsmaal">Spørgsmål</a></li>
     </ul>
-    <div class="nav-right">
-        <div class="lang-toggle">
-            <button class="lang-btn active" data-lang="dk" onclick="setLang('dk')">DK</button>
-            <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
-        </div>
-        <a href="#kontakt" class="btn-demo">
-            <span data-dk="Book en samtale" data-en="Book a call">Book en samtale</span>
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-        </a>
-    </div>
-    <button class="mobile-toggle" onclick="toggleMobileNav()" aria-label="Menu"><span></span><span></span><span></span></button>
+    <a class="knap knap-primaer" href="book.html">Book en samtale</a>
+  </div>
 </nav>
 
-<div class="mobile-nav" id="mobileNav">
-    <button class="mobile-nav-close" onclick="toggleMobileNav()" aria-label="Luk menu">&times;</button>
-    <a href="#about" onclick="toggleMobileNav()" data-dk="Om os" data-en="About">Om os</a>
-    <a href="#services" onclick="toggleMobileNav()" data-dk="Services" data-en="Services">Services</a>
-    <a href="#process" onclick="toggleMobileNav()" data-dk="Processen" data-en="Process">Processen</a>
-    <a href="#courses" onclick="toggleMobileNav()" data-dk="Kurser" data-en="Courses">Kurser</a>
-    <a href="#kontakt" onclick="toggleMobileNav()" data-dk="Book en samtale" data-en="Book a call">Book en samtale</a>
-</div>
-
-<!-- ==================== HERO ==================== -->
-
-<section class="hero" id="hero">
-    <div class="hero-content">
-        <div class="hero-badge">
-            <span class="pulse"></span>
-            <span data-dk="Tidlig adgang &mdash; vi tager nye kunder ind nu" data-en="Early Access &mdash; now taking new clients">Tidlig adgang &mdash; vi tager nye kunder ind nu</span>
-        </div>
-        <h1 class="hero-title" data-dk='Vi g&oslash;r AI til en<br><em>konkurrencefordel</em> for din virksomhed' data-en='We turn AI into a<br><em>competitive advantage</em> for your business'>Vi g&oslash;r AI til en<br><em>konkurrencefordel</em> for din virksomhed</h1>
-        <p class="hero-subtitle" data-dk="Operise hj&aelig;lper danske virksomheder med at implementere AI-automatisering der sparer tid, reducerer fejl og frig&oslash;r ressourcer &mdash; uden at du beh&oslash;ver v&aelig;re teknisk." data-en="Operise helps Danish businesses implement AI automation that saves time, reduces errors and frees up resources &mdash; no technical skills required.">Operise hj&aelig;lper danske virksomheder med at implementere AI-automatisering der sparer tid, reducerer fejl og frig&oslash;r ressourcer &mdash; uden at du beh&oslash;ver v&aelig;re teknisk.</p>
-        <div class="hero-actions">
-            <a href="#kontakt" class="btn-primary">
-                <span data-dk="Book en samtale" data-en="Book a call">Book en samtale</span>
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-            </a>
-            <a href="#services" class="btn-secondary">
-                <span data-dk="Se hvad vi tilbyder" data-en="See what we offer">Se hvad vi tilbyder</span>
-            </a>
-        </div>
-        <div class="hero-stats">
-            <div class="stat">
-                <div class="stat-value" data-dk="AI Automatisering" data-en="AI Automation">AI Automatisering</div>
-            </div>
-            <div class="stat">
-                <div class="stat-value" data-dk="Kurser &amp; Workshops" data-en="Courses &amp; Workshops">Kurser &amp; Workshops</div>
-            </div>
-            <div class="stat">
-                <div class="stat-value" data-dk="100% Dansk support" data-en="100% Danish support">100% Dansk support</div>
-            </div>
-        </div>
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1>Først regnestykket.<br><em>Så løsningen.</em></h1>
+    <p class="undertekst">Vi bruger 45 minutter på jeres forretning og kommer tilbage med en
+      prototype på det, der kan automatiseres. Før I har betalt noget, og før I skal
+      beslutte jer for noget.</p>
+    <div class="hero-handling">
+      <a class="knap knap-primaer" href="book.html">Book en samtale</a>
+      <a class="knap knap-linje" href="#timen">Se hvordan det foregår</a>
     </div>
+    <div class="hero-punkter">
+      <span>Uforpligtende</span>
+      <span>Kun dansk</span>
+      <span>I beslutter bagefter</span>
+    </div>
+  </div>
+  <div class="hero-baand"></div>
+</header>
+
+<main id="indhold">
+
+<section>
+  <div class="wrap">
+    <div class="hoved">
+      <span class="eyebrow">Problemet</span>
+      <h2>I ved at AI burde bruges. I ved bare ikke hvor.</h2>
+    </div>
+    <p class="lead">De fleste AI-projekter begynder i den forkerte ende. Nogen køber et
+      værktøj, og bagefter leder man efter noget at bruge det til. Så bliver det ikke brugt,
+      og næste gang er der ingen i huset der gider høre om AI.</p>
+    <p class="lead" style="margin-top:1.2rem">Vi begynder med regnestykket i stedet. Hvor går
+      timerne hen hos jer, hvad koster de, og hvilke af dem kan en maskine overtage uden at
+      kvaliteten falder. Først når det står klart, giver det mening at bygge noget.</p>
+  </div>
 </section>
 
-<hr class="section-divider">
-
-<!-- ==================== ABOUT ==================== -->
-
-<section class="section" id="about">
-    <div class="section-container">
-        <div class="about-grid">
-            <div class="reveal">
-                <div class="section-label" data-dk="Om Operise" data-en="About Operise">Om Operise</div>
-                <h2 class="section-title" data-dk='AI-automatisering der giver <em>resultater</em>' data-en='AI automation that delivers <em>results</em>'>AI-automatisering der giver <em>resultater</em></h2>
-                <p class="section-desc" data-dk="Operise hj&aelig;lper danske virksomheder med at spare tid og reducere fejl gennem AI-automatisering. Vi finder de opgaver der &aelig;der din tid, og bygger l&oslash;sninger der k&oslash;rer selv &mdash; s&aring; du kan fokusere p&aring; det der skaber v&aelig;kst." data-en="Operise helps Danish businesses save time and reduce errors through AI automation. We find the tasks eating up your time and build solutions that run on their own &mdash; so you can focus on what drives growth.">Operise hj&aelig;lper danske virksomheder med at spare tid og reducere fejl gennem AI-automatisering. Vi finder de opgaver der &aelig;der din tid, og bygger l&oslash;sninger der k&oslash;rer selv &mdash; s&aring; du kan fokusere p&aring; det der skaber v&aelig;kst.</p>
-                <div class="about-features">
-                    <div class="about-feature">
-                        <div class="about-feature-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-                        <div>
-                            <h4 data-dk="AI-automatisering" data-en="AI automation">AI-automatisering</h4>
-                            <p data-dk="Vi automatiserer e-mail, marketing, kundeservice, rapportering og mere." data-en="We automate email, marketing, customer service, reporting and more.">Vi automatiserer e-mail, marketing, kundeservice, rapportering og mere.</p>
-                        </div>
-                    </div>
-                    <div class="about-feature">
-                        <div class="about-feature-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
-                        <div>
-                            <h4 data-dk="Kurser &amp; workshops" data-en="Courses &amp; workshops">Kurser &amp; workshops</h4>
-                            <p data-dk="Online undervisning s&aring; dig og dit team l&aelig;rer at bruge AI i praksis." data-en="Online teaching so you and your team learn to use AI in practice.">Online undervisning s&aring; dig og dit team l&aelig;rer at bruge AI i praksis.</p>
-                        </div>
-                    </div>
-                    <div class="about-feature">
-                        <div class="about-feature-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
-                        <div>
-                            <h4 data-dk="Strategi &amp; r&aring;dgivning" data-en="Strategy &amp; consulting">Strategi &amp; r&aring;dgivning</h4>
-                            <p data-dk="AI-audit af din forretning s&aring; du ved pr&aelig;cis hvor du f&aring;r mest ud af AI." data-en="AI audit of your business so you know exactly where AI gives you the most value.">AI-audit af din forretning s&aring; du ved pr&aelig;cis hvor du f&aring;r mest ud af AI.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="about-visual reveal">
-                <div class="about-logo-wrap">
-                    <img src="Logo.png" alt="Operise logo">
-                </div>
-            </div>
-        </div>
+<section id="timen" style="background:var(--lys-dyb)">
+  <div class="wrap">
+    <div class="hoved">
+      <span class="eyebrow">Den gratis samtale</span>
+      <h2>45 minutter. Så ved I hvor det betaler sig.</h2>
     </div>
+    <div class="trin fire">
+      <div class="t">
+        <span class="nr">1</span>
+        <h3>Vi spørger. I taler.</h3>
+        <p class="small">Om hvad der tager tid, hvad der irriterer, og hvad der går galt når
+          det går galt. Vi taler selv i fem minutter — resten er jer.</p>
+      </div>
+      <div class="t">
+        <span class="nr">2</span>
+        <h3>Vi optager samtalen.</h3>
+        <p class="small">Med jeres accept. Det er råstoffet, og det er grunden til at 45 minutter
+          slår et kvarter.</p>
+      </div>
+      <div class="t">
+        <span class="nr">3</span>
+        <h3>Vi bygger en prototype.</h3>
+        <p class="small">På et par af de problemer I nævnte. Ikke et oplæg om hvad der kunne
+          lade sig gøre — noget I kan se køre.</p>
+      </div>
+      <div class="t">
+        <span class="nr">4</span>
+        <h3>Vi viser den frem.</h3>
+        <p class="small">Så beslutter I selv om I vil videre. Er svaret nej, har det kostet
+          jer 45 minutter.</p>
+      </div>
+    </div>
+    <div class="knapper" style="margin-top:2.6rem">
+      <a class="knap knap-primaer" href="book.html">Book en samtale</a>
+      <span class="small">Samtalen koster ikke noget, og I skal ikke beslutte noget undervejs.</span>
+    </div>
+  </div>
 </section>
 
-<hr class="section-divider">
-
-<!-- ==================== SERVICES ==================== -->
-
-<section class="section" id="services">
-    <div class="section-container">
-        <div class="services-header reveal">
-            <div class="section-label" data-dk="Services" data-en="Services">Services</div>
-            <h2 class="section-title" data-dk='Hvad kan Operise g&oslash;re for <em>din virksomhed</em>?' data-en='What can Operise do for <em>your business</em>?'>Hvad kan Operise g&oslash;re for <em>din virksomhed</em>?</h2>
-        </div>
-        <div class="services-grid">
-            <div class="service-card reveal">
-                <div class="service-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
-                <h3 data-dk="AI Automatisering" data-en="AI Automation">AI Automatisering</h3>
-                <p data-dk="Vi finder de opgaver i din virksomhed der &aelig;der tid, og automatiserer dem med AI &mdash; e-mail, rapportering, kundeservice, marketing og mere." data-en="We find the tasks eating up your time and automate them with AI &mdash; email, reporting, customer service, marketing and more.">Vi finder de opgaver i din virksomhed der &aelig;der tid, og automatiserer dem med AI &mdash; e-mail, rapportering, kundeservice, marketing og mere.</p>
-                <div class="service-tags"><span class="service-tag">E-mail</span><span class="service-tag">Marketing</span><span class="service-tag" data-dk="Kundeservice" data-en="Customer service">Kundeservice</span><span class="service-tag">Data</span></div>
-            </div>
-            <div class="service-card reveal">
-                <div class="service-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-                <h3 data-dk="AI Kurser &amp; Workshops" data-en="AI Courses &amp; Workshops">AI Kurser &amp; Workshops</h3>
-                <p data-dk="Online kurser for dig og dit team. L&aelig;r at bruge AI-v&aelig;rkt&oslash;jer i praksis &mdash; ingen foruds&aelig;tninger, bare nysgerrighed." data-en="Online courses for you and your team. Learn to use AI tools in practice &mdash; no prerequisites, just curiosity.">Online kurser for dig og dit team. L&aelig;r at bruge AI-v&aelig;rkt&oslash;jer i praksis &mdash; ingen foruds&aelig;tninger, bare nysgerrighed.</p>
-                <div class="service-tags"><span class="service-tag" data-dk="Begyndervenlig" data-en="Beginner-friendly">Begyndervenlig</span><span class="service-tag" data-dk="Online kursus" data-en="Online">Online kursus</span><span class="service-tag">Hands-on</span></div>
-            </div>
-            <div class="service-card reveal">
-                <div class="service-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div>
-                <h3 data-dk="AI Strategi &amp; R&aring;dgivning" data-en="AI Strategy &amp; Consulting">AI Strategi &amp; R&aring;dgivning</h3>
-                <p data-dk="Ikke sikker p&aring; hvor du skal starte? Vi laver en AI-audit af din forretning og finder de lavth&aelig;ngende frugter." data-en="Not sure where to start? We run an AI audit of your business and find the low-hanging fruit.">Ikke sikker p&aring; hvor du skal starte? Vi laver en AI-audit af din forretning og finder de lavth&aelig;ngende frugter.</p>
-                <div class="service-tags"><span class="service-tag">AI Audit</span><span class="service-tag" data-dk="Handlingsplan" data-en="Action plan">Handlingsplan</span><span class="service-tag" data-dk="ROI-fokus" data-en="ROI-focused">ROI-fokus</span></div>
-            </div>
-        </div>
+<section id="bygger">
+  <div class="wrap">
+    <div class="hoved">
+      <span class="eyebrow">Hvad vi bygger</span>
+      <h2>Det er som regel den slags her.</h2>
+      <p class="lead">Ikke en menu — eksempler på opgavetyper hvor regnestykket oftest går op.</p>
     </div>
+    <ul class="liste">
+      <li><span><b>Dokumenter der skal læses og sammenfattes.</b> Rapporter, kontrakter,
+        ansøgninger, sager.</span></li>
+      <li><span><b>Rapportering der laves i hånden hver måned.</b> Samme opslag, samme
+        opstilling, hver gang.</span></li>
+      <li><span><b>Henvendelser der skal sorteres og besvares.</b> Mail og formularer der
+        lander samme sted.</span></li>
+      <li><span><b>Data der flyttes mellem systemer manuelt,</b> fordi de to systemer ikke
+        taler sammen.</span></li>
+      <li><span><b>Oplæg og tilbud der bygges fra bunden hver gang,</b> selvom 80 % er det
+        samme.</span></li>
+    </ul>
+    <p class="lead" style="margin-top:2rem">Hvad der giver mening hos netop jer, ved vi først
+      efter samtalen.</p>
+  </div>
 </section>
 
-<hr class="section-divider">
-
-<!-- ==================== HOW IT WORKS ==================== -->
-
-<section class="section" id="process">
-    <div class="section-container">
-        <div class="how-header reveal">
-            <div class="section-label" data-dk="Processen" data-en="The Process">Processen</div>
-            <h2 class="section-title" data-dk='Fra f&oslash;rste samtale til <em>resultat</em>' data-en='From first conversation to <em>results</em>'>Fra f&oslash;rste samtale til <em>resultat</em></h2>
-        </div>
-        <div class="how-steps">
-            <div class="how-step reveal">
-                <div class="step-num">1</div>
-                <h3 data-dk="Gratis samtale" data-en="Free conversation">Gratis samtale</h3>
-                <p data-dk="Vi l&aelig;rer din forretning at kende og finder ud af hvor AI kan g&oslash;re den st&oslash;rste forskel." data-en="We get to know your business and find where AI can make the biggest difference.">Vi l&aelig;rer din forretning at kende og finder ud af hvor AI kan g&oslash;re den st&oslash;rste forskel.</p>
-            </div>
-            <div class="how-step reveal">
-                <div class="step-num">2</div>
-                <h3 data-dk="Skr&aelig;ddersyet l&oslash;sning" data-en="Tailored solution">Skr&aelig;ddersyet l&oslash;sning</h3>
-                <p data-dk="Vi bygger en plan der passer til netop din virksomhed &mdash; ingen one-size-fits-all." data-en="We build a plan that fits your specific business &mdash; no one-size-fits-all.">Vi bygger en plan der passer til netop din virksomhed &mdash; ingen one-size-fits-all.</p>
-            </div>
-            <div class="how-step reveal">
-                <div class="step-num">3</div>
-                <h3 data-dk="Implementering &amp; support" data-en="Implementation &amp; support">Implementering &amp; support</h3>
-                <p data-dk="Vi s&aelig;tter det op, tr&aelig;ner dig i det, og er der bagefter hvis du har brug for os." data-en="We set it up, train you on it, and stay available if you need us afterward.">Vi s&aelig;tter det op, tr&aelig;ner dig i det, og er der bagefter hvis du har brug for os.</p>
-            </div>
-        </div>
+<section id="sag" class="morkt">
+  <div class="wrap">
+    <div class="hoved">
+      <span class="eyebrow">Én sag, målt</span>
+      <h2>Det vigtigste tal er nullet.</h2>
+      <p class="lead">En underwriter i forsikringsbranchen brugte timer pr. selskab på at læse
+        årsrapporter igennem og samle den samme standardiserede risikorapport. Vi byggede
+        værktøjet der gør udtrækket.</p>
     </div>
+
+    <div class="sag-kort">
+      <div class="sag-top">
+        <span class="sag-navn">Blindtest mod en rigtig årsrapport</span>
+        <span class="sag-mrk">Bygget og målt · ikke i drift</span>
+      </div>
+
+      <div class="sag-tal">
+        <div class="tal-blok">
+          <span class="tal-stor">0</span>
+          <span class="tal-navn">gæt</span>
+          <span class="tal-note">Værktøjet lader et felt stå tomt frem for at finde på et tal.
+            Det var kravet fra dag ét.</span>
+        </div>
+        <div class="tal-blok">
+          <span class="tal-stor">13<span class="tal-af">/14</span></span>
+          <span class="tal-navn">nøgletal ramt</span>
+          <span class="tal-note">Testet mod FLSmidths offentlige årsrapport for 2025, uden at
+            værktøjet havde set facit.</span>
+        </div>
+        <div class="tal-blok">
+          <span class="tal-stor">100<span class="tal-af">%</span></span>
+          <span class="tal-navn">korrekt struktur</span>
+          <span class="tal-note">Rapporten fulgte skabelonen hele vejen — det var netop dét,
+            der gik galt i hånden.</span>
+        </div>
+      </div>
+
+      <div class="sag-bund">
+        <p><strong>Hvad vi ikke påstår:</strong> værktøjet er ikke sat i drift. Det er bygget,
+          blindtestet og målt — og der er stadig punkter der skal rettes, før det kører hos
+          nogen. Vi skriver det her, fordi I skal kunne regne med det vi fortæller jer.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<hr class="section-divider">
-
-<!-- ==================== COURSES ==================== -->
-
-<section class="section" id="courses">
-    <div class="section-container">
-        <div class="courses-layout">
-            <div class="reveal">
-                <div class="section-label" data-dk="AI Kurser" data-en="AI Courses">AI Kurser</div>
-                <h2 class="section-title" data-dk='L&aelig;r AI &mdash; <em>uden foruds&aelig;tninger</em>' data-en='Learn AI &mdash; <em>no prerequisites</em>'>L&aelig;r AI &mdash; <em>uden foruds&aelig;tninger</em></h2>
-                <p class="section-desc" data-dk="Vi afholder online workshops og kurser for virksomheder og enkeltpersoner der vil forst&aring; og bruge AI i praksis. Du beh&oslash;ver ikke v&aelig;re teknisk &mdash; bare nysgerrig." data-en="We run online workshops and courses for businesses and individuals who want to understand and use AI in practice. You don&rsquo;t need to be technical &mdash; just curious.">Vi afholder online workshops og kurser for virksomheder og enkeltpersoner der vil forst&aring; og bruge AI i praksis. Du beh&oslash;ver ikke v&aelig;re teknisk &mdash; bare nysgerrig.</p>
-                <div class="courses-points">
-                    <div class="courses-point">
-                        <div class="courses-check"><svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"/></svg></div>
-                        <div>
-                            <h4 data-dk="For alle niveauer" data-en="All levels">For alle niveauer</h4>
-                            <p data-dk="Fra nybegynder til videregående." data-en="From beginner to advanced.">Fra nybegynder til videregående.</p>
-                        </div>
-                    </div>
-                    <div class="courses-point">
-                        <div class="courses-check"><svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"/></svg></div>
-                        <div>
-                            <h4 data-dk="Online undervisning" data-en="Online teaching">Online undervisning</h4>
-                            <p data-dk="Live undervisning du kan f&oslash;lge hjemmefra." data-en="Live teaching you can follow from home.">Live undervisning du kan f&oslash;lge hjemmefra.</p>
-                        </div>
-                    </div>
-                    <div class="courses-point">
-                        <div class="courses-check"><svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"/></svg></div>
-                        <div>
-                            <h4 data-dk="Direkte anvendeligt" data-en="Immediately useful">Direkte anvendeligt</h4>
-                            <p data-dk="Du g&aring;r hjem med v&aelig;rkt&oslash;jer du kan bruge med det samme." data-en="Walk away with tools you can use right away.">Du g&aring;r hjem med v&aelig;rkt&oslash;jer du kan bruge med det samme.</p>
-                        </div>
-                    </div>
-                    <div class="courses-point">
-                        <div class="courses-check"><svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"/></svg></div>
-                        <div>
-                            <h4 data-dk="Hold &amp; virksomheder" data-en="Teams &amp; businesses">Hold &amp; virksomheder</h4>
-                            <p data-dk="Vi tilbyder kurser til hele teams." data-en="We offer courses for entire teams.">Vi tilbyder kurser til hele teams.</p>
-                        </div>
-                    </div>
-                </div>
-                <a href="#kontakt" class="btn-courses">
-                    <span data-dk="Kontakt os om kurser" data-en="Contact us about courses">Kontakt os om kurser</span>
-                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-                </a>
-            </div>
-            <div class="courses-visual reveal">
-                <div class="courses-icon-wrap">
-                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                </div>
-            </div>
-        </div>
+<section id="anmeldelser" hidden>
+  <div class="wrap">
+    <div class="hoved">
+      <span class="eyebrow">Sagt om os</span>
+      <h2>Med deres egne ord.</h2>
     </div>
+    <figure class="citat">
+      <blockquote id="citTekst"></blockquote>
+      <figcaption><span id="citNavn"></span><span id="citRolle"></span></figcaption>
+    </figure>
+    <div class="citat-styr">
+      <button type="button" id="citForrige" aria-label="Forrige udtalelse">←</button>
+      <span class="citat-tal"><span id="citNu">1</span> / <span id="citIalt">1</span></span>
+      <button type="button" id="citNaeste" aria-label="Næste udtalelse">→</button>
+    </div>
+  </div>
 </section>
 
-<hr class="section-divider">
-
-<!-- ==================== CONTACT ==================== -->
-
-<section class="section" id="kontakt">
-    <div class="section-container">
-        <div class="contact-layout">
-            <div class="reveal">
-                <div class="section-label" data-dk="Kom i gang" data-en="Get started">Kom i gang</div>
-                <h2 class="section-title" data-dk='Klar til at se hvad AI kan g&oslash;re for <em>dig</em>?' data-en='Ready to see what AI can do for <em>you</em>?'>Klar til at se hvad AI kan g&oslash;re for <em>dig</em>?</h2>
-                <p class="section-desc" data-dk="Book en uforpligtende samtale. Vi h&oslash;rer om din virksomhed og giver dig et &aelig;rligt bud p&aring; hvad der giver mening." data-en="Book a no-obligation conversation. We&rsquo;ll learn about your business and give you an honest assessment of what makes sense.">Book en uforpligtende samtale. Vi h&oslash;rer om din virksomhed og giver dig et &aelig;rligt bud p&aring; hvad der giver mening.</p>
-                <div class="contact-info">
-                    <h3 data-dk="Hvad du kan forvente" data-en="What to expect">Hvad du kan forvente</h3>
-                    <div class="contact-perks">
-                        <div class="contact-perk">
-                            <div class="perk-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
-                            <span data-dk="15-minutters uforpligtende samtale" data-en="15-minute no-obligation conversation">15-minutters uforpligtende samtale</span>
-                        </div>
-                        <div class="contact-perk">
-                            <div class="perk-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
-                            <span data-dk="Vi finder ud af om AI giver mening for dig" data-en="We figure out if AI makes sense for you">Vi finder ud af om AI giver mening for dig</span>
-                        </div>
-                        <div class="contact-perk">
-                            <div class="perk-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-                            <span data-dk="Ingen forpligtelser &mdash; bare klarhed" data-en="No commitments &mdash; just clarity">Ingen forpligtelser &mdash; bare klarhed</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="reveal">
-                <div class="contact-form-wrap">
-                    <form id="contactForm" onsubmit="handleSubmit(event)">
-                        <input type="hidden" name="_replyto" id="replyTo">
-                        <input type="hidden" name="_subject" value="Ny henvendelse fra operise.dk">
-                        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="firstName" data-dk="Fornavn" data-en="First name">Fornavn</label>
-                                <input type="text" id="firstName" name="firstName" required placeholder="Anders" data-ph-dk="Anders" data-ph-en="John">
-                            </div>
-                            <div class="form-group">
-                                <label for="lastName" data-dk="Efternavn" data-en="Last name">Efternavn</label>
-                                <input type="text" id="lastName" name="lastName" required placeholder="Jensen" data-ph-dk="Jensen" data-ph-en="Smith">
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="email" data-dk="E-mail" data-en="Email">E-mail</label>
-                            <input type="email" id="email" name="email" required placeholder="anders@virksomhed.dk" data-ph-dk="anders@virksomhed.dk" data-ph-en="john@company.com">
-                        </div>
-                        <div class="form-group">
-                            <label for="company" data-dk="Virksomhed (valgfrit)" data-en="Company (optional)">Virksomhed (valgfrit)</label>
-                            <input type="text" id="company" name="company" placeholder="Virksomhed A/S" data-ph-dk="Virksomhed A/S" data-ph-en="Company Inc.">
-                        </div>
-                        <div class="form-group">
-                            <label for="message" data-dk="Besked (valgfrit)" data-en="Message (optional)">Besked (valgfrit)</label>
-                            <textarea id="message" name="message" placeholder="Fortæl os lidt om hvad du leder efter..." data-ph-dk="Fortæl os lidt om hvad du leder efter..." data-ph-en="Tell us a bit about what you're looking for..."></textarea>
-                        </div>
-                        <button type="submit" class="btn-submit">
-                            <span data-dk="Send besked" data-en="Send message">Send besked</span>
-                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-                        </button>
-                    </form>
-                    <div class="form-success" id="formSuccess">
-                        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                        <h3 data-dk="Tak!" data-en="Thank you!">Tak!</h3>
-                        <p data-dk="Vi vender tilbage inden for 24 timer." data-en="We&rsquo;ll get back to you within 24 hours.">Vi vender tilbage inden for 24 timer.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
+<section id="hvem">
+  <div class="wrap">
+    <div class="hoved">
+      <span class="eyebrow">Hvem vi er</span>
+      <h2>To mennesker, og ingen logovæg.</h2>
     </div>
+    <p class="lead">Operise er Thomas og Conrad. Thomas har over ti års erfaring med
+      produktudvikling under regulerede krav i medicobranchen — et felt hvor «det virker vist»
+      ikke er et acceptabelt svar. Det er den grundighed vi bygger med.</p>
+    <p class="lead" style="margin-top:1.2rem">Vi er et ungt firma. Vi har ikke en væg af
+      kundelogoer, og vi lader være med at lade som om. Det I får, er at nogen regner på det,
+      før de sælger jer noget.</p>
+    <div class="knapper" style="margin-top:2.2rem">
+      <a class="knap knap-linje" href="om-os.html">Mød os, og se hvordan vi arbejder</a>
+    </div>
+  </div>
 </section>
 
-<!-- ==================== FOOTER ==================== -->
-
-<footer class="footer">
-    <div class="footer-inner">
-        <div class="footer-logo"><img src="Logo.png" alt="Operise"></div>
-        <div class="footer-copy" data-dk="&copy; 2026 Operise. Alle rettigheder forbeholdes." data-en="&copy; 2026 Operise. All rights reserved.">&copy; 2026 Operise. Alle rettigheder forbeholdes.</div>
-        <div class="footer-links">
-            <a href="mailto:info@operise.dk" data-dk="Kontakt" data-en="Contact">Kontakt</a>
-        </div>
+<section id="spoergsmaal" style="background:var(--lys-dyb)">
+  <div class="wrap">
+    <div class="hoved">
+      <span class="eyebrow">Spørgsmål</span>
+      <h2>Det I sikkert tænker.</h2>
     </div>
+    <div class="faq">
+      <details>
+        <summary>Hvad koster det?</summary>
+        <div class="svar">Samtalen er gratis. Den dybdegående afdækning koster, og beløbet
+          modregnes hvis I går videre og bygger. Prisen afhænger af omfang, og I får den at
+          vide før I beslutter jer — aldrig bagefter.</div>
+      </details>
+      <details>
+        <summary>Hvor lang tid tager det?</summary>
+        <div class="svar">Selve samtalen er 45 minutter. Prototypen har I typisk inden for en uge. Hvad
+          byggeriet tager, afhænger af hvad afdækningen finder, og det svar giver vi ikke før
+          vi har tallene.</div>
+      </details>
+      <details>
+        <summary>Hvad sker der med vores data?</summary>
+        <div class="svar">Vi arbejder kun med det, I giver os adgang til. Følsomme oplysninger
+          håndteres efter aftale, og i mange tilfælde kan løsningen bygges så data aldrig
+          forlader jeres egne systemer. Optagelsen af samtalen sker kun med jeres accept, og
+          den slettes hvis I beder om det.</div>
+      </details>
+      <details>
+        <summary>Skal vi have teknisk viden?</summary>
+        <div class="svar">Nej. Det er hele pointen. I kender jeres forretning — resten er
+          vores arbejde.</div>
+      </details>
+      <details>
+        <summary>Hvad hvis afdækningen viser at AI ikke kan betale sig hos os?</summary>
+        <div class="svar">Så siger vi det. Det er et brugbart svar, og det er billigere at få
+          det nu end efter at have købt noget.</div>
+      </details>
+      <details>
+        <summary>Hvem bygger det i praksis?</summary>
+        <div class="svar">Faste samarbejdspartnere med udviklerbaggrund. Vi specificerer,
+          koordinerer og kvalitetssikrer, og I ved altid hvem der sidder med opgaven.</div>
+      </details>
+      <details>
+        <summary>Er I bundet til bestemte værktøjer eller leverandører?</summary>
+        <div class="svar">Nej. Vi har ingen aftaler der gør det fordelagtigt for os at anbefale
+          ét system frem for et andet.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="baand">
+  <div class="wrap">
+    <div class="hoved" style="margin-bottom:0">
+      <span class="eyebrow">Kom i gang</span>
+      <h2>Book 45 minutter.</h2>
+      <p class="lead">Vi vender tilbage med en prototype på det I fortæller os. Ingen
+        forpligtelse, og intet der skal besluttes undervejs.</p>
+    </div>
+    <div class="knapper">
+      <a class="knap knap-primaer" href="book.html">Vælg et tidspunkt</a>
+      <a class="knap-tekst" href="mailto:conrad@operise.dk?subject=Afd%C3%A6kningssamtale">Skriv i stedet →</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Operise · CVR 46331559</span>
+    <span class="footer-links">
+      <a href="om-os.html">Om os</a>
+      <a href="book.html">Book en samtale</a>
+      <a href="persondatapolitik.html">Persondata</a>
+      <a href="mailto:conrad@operise.dk">conrad@operise.dk</a>
+    </span>
+  </div>
 </footer>
 
 <script>
-let currentLang = 'dk';
+/* ==========================================================================
+   Udtalelser.
+   Tom liste = sektionen skjuler sig selv, og den viser sig først ved to.
+   Skriv altid navn og firma på — en udtalelse fra en der har fået arbejdet
+   gratis er fuldt brugbar, men den må ikke se ud som en betalende kunde.
+   ========================================================================== */
+var UDTALELSER = [
+  // { tekst: "…", navn: "Fornavn Efternavn", rolle: "Titel, Firma" },
+];
 
-function setLang(lang) {
-    currentLang = lang;
-    document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
-    document.documentElement.lang = lang === 'dk' ? 'da' : 'en';
-    document.querySelectorAll('[data-' + lang + ']').forEach(el => {
-        const v = el.getAttribute('data-' + lang);
-        if (v) el.innerHTML = v;
-    });
-    document.querySelectorAll('[data-ph-' + lang + ']').forEach(el => {
-        el.placeholder = el.getAttribute('data-ph-' + lang);
-    });
-}
-
-const nav = document.getElementById('nav');
-window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 60);
-}, { passive: true });
-
-function toggleMobileNav() {
-    const mn = document.getElementById('mobileNav');
-    mn.classList.toggle('open');
-    document.body.style.overflow = mn.classList.contains('open') ? 'hidden' : '';
-}
-
-const revealObs = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
-
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', function(e) {
-        const t = document.querySelector(this.getAttribute('href'));
-        if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-    });
-});
-
-const FORMSPREE_ID = 'mbdzwgle';
-
-async function handleSubmit(e) {
-    e.preventDefault();
-    const form = document.getElementById('contactForm');
-    const btn = form.querySelector('.btn-submit');
-    const btnText = btn.querySelector('span');
-    const originalText = btnText.textContent;
-
-    document.getElementById('replyTo').value = form.querySelector('[name="email"]').value;
-
-    btn.disabled = true;
-    btnText.textContent = currentLang === 'dk' ? 'Sender...' : 'Sending...';
-
-    try {
-        const response = await fetch('https://formspree.io/f/' + FORMSPREE_ID, {
-            method: 'POST',
-            body: new FormData(form),
-            headers: { 'Accept': 'application/json' }
-        });
-
-        if (response.ok) {
-            form.style.display = 'none';
-            document.getElementById('formSuccess').classList.add('show');
-        } else {
-            throw new Error('Form submission failed');
-        }
-    } catch (error) {
-        btn.disabled = false;
-        btnText.textContent = originalText;
-        alert(currentLang === 'dk'
-            ? 'Noget gik galt. Prøv igen eller send en email til info@operise.dk'
-            : 'Something went wrong. Please try again or email info@operise.dk');
-    }
-}
-
-const cardObs = new IntersectionObserver(entries => {
-    entries.forEach((e, i) => {
-        if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 100);
-    });
-}, { threshold: 0.1 });
-document.querySelectorAll('.service-card.reveal').forEach(c => cardObs.observe(c));
-
-const stepObs = new IntersectionObserver(entries => {
-    entries.forEach((e, i) => {
-        if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 150);
-    });
-}, { threshold: 0.15 });
-document.querySelectorAll('.how-step.reveal').forEach(s => stepObs.observe(s));
+(function(){
+  var sek = document.getElementById('anmeldelser');
+  if (!sek) return;
+  if (UDTALELSER.length < 2) { sek.hidden = true; return; }
+  sek.hidden = false;
+  var i = 0;
+  var t = document.getElementById('citTekst'), n = document.getElementById('citNavn'),
+      r = document.getElementById('citRolle'), nu = document.getElementById('citNu');
+  document.getElementById('citIalt').textContent = UDTALELSER.length;
+  function vis(){
+    var u = UDTALELSER[i];
+    t.textContent = u.tekst; n.textContent = u.navn; r.textContent = u.rolle;
+    nu.textContent = i + 1;
+  }
+  document.getElementById('citForrige').addEventListener('click', function(){
+    i = (i - 1 + UDTALELSER.length) % UDTALELSER.length; vis();
+  });
+  document.getElementById('citNaeste').addEventListener('click', function(){
+    i = (i + 1) % UDTALELSER.length; vis();
+  });
+  vis();
+})();
 </script>
-
 </body>
 </html>
