@@ -15,6 +15,13 @@ var CAL_LINK = 'operise/gratis-gennemgang';
   var reserve = document.getElementById('kalPlads');
   if (!plads || !CAL_LINK) return;
 
+  // Kalenderen hentes først, når booking-sektionen nærmer sig (eller man klikker på et
+  // booking-link). Før blev Cal.com's app indlæst med det samme og arbejdede i baggrunden,
+  // mens man rullede gennem toppen, hvilket fik siden til at hakke på iPhone.
+  var startet = false;
+  function start() {
+    if (startet) return; startet = true;
+
   // Cal.com's egen indlæser, flyttet hertil fordi CSP'en forbyder inline-scripts.
   (function (C, A, L) {
     var p = function (a, ar) { a.q.push(ar); };
@@ -79,6 +86,37 @@ var CAL_LINK = 'operise/gratis-gennemgang';
   // Nødudgang: Instagrams indbyggede browser blokerer ofte cookies i iframes.
   var ud = document.getElementById('kalNoedudgang');
   if (ud) { ud.href = 'https://cal.com/' + CAL_LINK; ud.hidden = false; }
+  }
+
+  var bookSek = document.getElementById('book');
+  if (location.hash === '#book' || !bookSek || !('IntersectionObserver' in window)) { start(); return; }
+  var io = new IntersectionObserver(function (e) {
+    if (e[0].isIntersecting) { io.disconnect(); start(); }
+  }, { rootMargin: '0px 0px 150% 0px' });
+  io.observe(bookSek);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href="#book"]');
+    if (a) start();
+  });
+})();
+
+/* --------------------------------------------------------------------------
+   Blød rulning til #-links. Ligger her i stedet for som scroll-behavior i CSS'en
+   (se kommentaren i forside.css).
+   -------------------------------------------------------------------------- */
+(function () {
+  var roligt = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || a.target === '_blank') return;
+    var id = a.getAttribute('href').slice(1);
+    var maal = id === 'top' ? document.body : document.getElementById(id);
+    if (!maal) return;
+    e.preventDefault();
+    if (id === 'top') window.scrollTo({ top: 0, behavior: roligt ? 'auto' : 'smooth' });
+    else maal.scrollIntoView({ behavior: roligt ? 'auto' : 'smooth', block: 'start' });
+    if (history.pushState) history.pushState(null, '', '#' + id);
+  });
 })();
 
 /* --------------------------------------------------------------------------
@@ -151,6 +189,9 @@ var CAL_LINK = 'operise/gratis-gennemgang';
   }
   setStep(0);
   gsap.registerPlugin(ScrollTrigger);
+  // Mobilens adresselinje ændrer vinduets højde, når man ruller. Det må ikke udløse en
+  // genberegning af alle animationer midt i en rulning.
+  ScrollTrigger.config({ ignoreMobileResize: true });
 
   // 1 · Hero
   var st = { trigger: heroEl, start: 'top top', end: 'bottom top', scrub: true };
@@ -219,11 +260,11 @@ var CAL_LINK = 'operise/gratis-gennemgang';
 
   // Tidslinje-kortene glider i fokus
   gsap.utils.toArray('.tl-step').forEach(function (el, i) {
-    gsap.from(el, { opacity: 0, y: 28, filter: 'blur(6px)', duration: .9, ease: 'power2.out', delay: i * .08, scrollTrigger: { trigger: el, start: 'top 85%', once: true } });
+    gsap.from(el, { opacity: 0, y: 28, duration: .9, ease: 'power2.out', delay: i * .08, scrollTrigger: { trigger: el, start: 'top 85%', once: true } });
   });
   // Øvrige elementer glider i fokus
   gsap.utils.toArray('.reveal').forEach(function (el) {
-    gsap.from(el, { opacity: 0, y: 30, filter: 'blur(6px)', duration: .9, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+    gsap.from(el, { opacity: 0, y: 30, duration: .9, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
   });
   // 5 · Udtalelsen lyser op ord for ord. På mobil er teksten høj, så den skal være helt tændt,
   // mens den sidste linje stadig er i den nederste del af skærmen.
