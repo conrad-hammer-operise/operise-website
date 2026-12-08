@@ -1,8 +1,4 @@
 # operise.dk
-# Den parkerede side regnestykket.html står bevidst IKKE her. En Disallow-linje
-# er offentlig og ville udpege præcis den adresse, vi helst vil have i fred.
-# Den holdes ude af søgemaskinerne med <meta name="robots" content="noindex">
-# i selve filen, hvilket virker uden at røbe at siden findes.
 
 User-agent: *
 Allow: /

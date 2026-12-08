@@ -1,12 +1,17 @@
 /* ==========================================================================
-   Cookieboks — Operises egen, uden tredjepart.
+   Cookieboks og statistik. Operises egen, uden tredjepart.
 
-   Regler den følger (cookiebekendtgørelsen § 3):
-   - Google Analytics hentes FØRST efter et ja. Før det: ingen cookies.
+   Google Consent Mode v2, «avanceret» (besluttet af Conrad og Thomas 8/12-2026):
+   - Google Analytics indlæses ved hvert besøg, men med alt sat til «afvist».
+     Uden et ja sætter Google ingen cookies; det sender kun anonyme signaler
+     (sidevisning uden id), som Google bruger til at modellere tallene.
+   - Siger den besøgende ja, åbnes der for statistik-cookies (_ga, _ga_*).
+   - Annonce-sporing er altid slået fra. Vi annoncerer ikke.
    - «Nej tak» og «Ja» er lige store og ser ens ud.
    - Valget kan ændres når som helst: alt med data-cookievalg åbner boksen.
    - Valget gemmes i localStorage ('operise-samtykke') og spørges igen efter
      12 måneder. Det er ikke en cookie og sendes ikke nogen steder hen.
+   Vil I tilbage til «ingen måling før samtykke»: sæt AVANCERET = false.
    ========================================================================== */
 (function () {
   var GA_ID = 'G-7KXXD96JQN';
@@ -15,6 +20,7 @@
   // GA's cookies lever 13 måneder i stedet for standardens 2 år.
   // Står i persondatapolitikken; ret begge steder.
   var GA_COOKIE_SEK = 395 * 24 * 3600;
+  var AVANCERET = true;
 
   function laes() {
     try {
@@ -30,17 +36,28 @@
   }
 
   var startet = false;
-  function startStatistik() {
+  function gtagKlar() {
+    window.dataLayer = window.dataLayer || [];
+    if (typeof window.gtag !== 'function') window.gtag = function () { window.dataLayer.push(arguments); };
+  }
+  function startStatistik(ja) {
     if (startet) return;
     startet = true;
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
+    gtagKlar();
+    window.gtag('consent', 'default', {
+      analytics_storage: ja ? 'granted' : 'denied',
+      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
+    });
     window.gtag('js', new Date());
     window.gtag('config', GA_ID, { cookie_expires: GA_COOKIE_SEK });
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
     document.head.appendChild(s);
+  }
+  function opdater(ja) {
+    if (!startet) { if (ja || AVANCERET) startStatistik(ja); return; }
+    window.gtag('consent', 'update', { analytics_storage: ja ? 'granted' : 'denied' });
   }
 
   function sletStatistikCookies() {
@@ -67,12 +84,13 @@
     // Fast tekst — intet fra URL eller brugerinput skrives her.
     boks.innerHTML =
       '<h2 id="samtykke-titel">Må vi tælle jeres besøg?</h2>' +
-      '<p>Vi bruger Google Analytics til at se om nogen finder siden. Det lægger to ' +
-      'cookies på jeres enhed i op til 13 måneder. Siger I nej, bliver der ikke talt, ' +
-      'og siden virker præcis som før. <a href="/persondatapolitik.html#cookies">Læs mere</a></p>' +
+      '<p>Siger I ja, lægger Google Analytics to cookies på jeres enhed i op til 13 måneder, ' +
+      'så vi kan se, hvor mange der kommer igen. Siger I nej, sætter vi ingen cookies, men ' +
+      'Google får stadig besked om sidevisningen uden noget, der kan genkende jer. ' +
+      '<a href="/persondatapolitik.html#cookies">Læs mere</a></p>' +
       '<div class="samtykke-knapper">' +
-      '<button type="button" class="knap samtykke-valg" data-valg="nej">Nej tak</button>' +
-      '<button type="button" class="knap samtykke-valg" data-valg="ja">Ja, tæl besøget</button>' +
+      '<button type="button" class="samtykke-valg" data-valg="nej">Nej tak</button>' +
+      '<button type="button" class="samtykke-valg" data-valg="ja">Ja, tæl besøget</button>' +
       '</div>';
     boks.addEventListener('click', function (e) {
       var k = e.target.closest('[data-valg]');
@@ -80,17 +98,16 @@
       var ja = k.getAttribute('data-valg') === 'ja';
       gem(ja);
       lukBoks();
-      if (ja) { startStatistik(); return; }
-      sletStatistikCookies();
-      // Kørte statistikken allerede på denne side, stoppes den kun af en genindlæsning.
-      if (startet) location.reload();
+      opdater(ja);
+      if (!ja) sletStatistikCookies();
     });
     document.body.appendChild(boks);
   }
 
   function init() {
     var valg = laes();
-    if (valg && valg.statistik) startStatistik();
+    if (valg && valg.statistik) startStatistik(true);
+    else if (AVANCERET) startStatistik(false);
     // Ryd op ved hver indlæsning efter et nej. Når samtykket trækkes tilbage,
     // når GA at skrive sin cookie igen i sekundet før siden genindlæses.
     if (valg && !valg.statistik) sletStatistikCookies();
