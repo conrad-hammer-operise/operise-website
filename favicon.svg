@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="32" height="32">
   <title>Operise favicon</title>
-  <rect width="200" height="200" rx="44" fill="#060D18"/>
+  <rect width="200" height="200" rx="44" fill="#0E1A21"/>
   <g transform="translate(100 100) scale(0.94) translate(-100 -100)">
     <g transform="translate(11.74 13.21) scale(0.9044)">
-      <path fill="#F0F2F5" d="M 30 74 h 62 a 8 8 0 0 1 8 8 v 32 a 8 8 0 0 0 8 8 h 34 a 8 8 0 0 1 8 8 v 42 a 8 8 0 0 1 -8 8 h -112 a 8 8 0 0 1 -8 -8 v -90 a 8 8 0 0 1 8 -8 Z"/>
-      <rect x="108" y="16" width="62" height="50" rx="8" fill="#4A8EFF" transform="rotate(-8 139 41)"/>
+      <path fill="#E7EDEF" d="M 30 74 h 62 a 8 8 0 0 1 8 8 v 32 a 8 8 0 0 0 8 8 h 34 a 8 8 0 0 1 8 8 v 42 a 8 8 0 0 1 -8 8 h -112 a 8 8 0 0 1 -8 -8 v -90 a 8 8 0 0 1 8 -8 Z"/>
+      <rect x="108" y="16" width="62" height="50" rx="8" fill="#86D3BD" transform="rotate(-8 139 41)"/>
     </g>
   </g>
 </svg>
