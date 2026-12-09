@@ -223,10 +223,14 @@ h1 em,h2 em{font-family:var(--f-em);font-style:italic;font-weight:400;letter-spa
 .samtykke h2{font-family:var(--f-display);font-weight:600;font-size:1.15rem;margin:0;letter-spacing:-.01em;max-width:none}
 .samtykke p{margin:8px 0 0;color:var(--hero-sub);font-size:14.5px;line-height:1.5}
 .samtykke a{color:var(--accent-text)}
-.samtykke-knapper{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-/* «Nej tak» og «Ja» er lige store og ser ens ud (cookiebekendtgørelsen). */
-.samtykke-valg{font:600 14.5px var(--f-body);color:var(--ink);background:transparent;border:1px solid var(--ghost-border);border-radius:999px;padding:11px 14px;cursor:pointer}
-.samtykke-valg:hover{background:rgba(242,246,247,.07)}
+/* «Ja» er den udfyldte knap, «Nej tak» et understreget tekstlink ved siden af (Conrad 9/12).
+   Nej skal stadig kunne ses og trykkes på første lag: fuld tekstfarve og et trykfelt på 44 px. */
+.samtykke-knapper{display:flex;align-items:center;gap:18px;margin-top:16px}
+.samtykke-valg{font:600 14.5px var(--f-body);cursor:pointer}
+.samtykke-ja{flex:1;color:var(--on-accent);background:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:11px 18px}
+.samtykke-ja:hover{background:var(--accent-text);border-color:var(--accent-text)}
+.samtykke-nej{color:var(--ink);background:none;border:0;padding:0 4px;min-height:44px;text-decoration:underline;text-underline-offset:3px;font-weight:500}
+.samtykke-nej:hover{color:var(--accent-text)}
 
 @media (max-width:900px){
   .ugen-grid,.case-grid,.om-grid,.book-grid{grid-template-columns:1fr}

@@ -89,8 +89,8 @@
       'Google får stadig besked om sidevisningen uden noget, der kan genkende jer. ' +
       '<a href="/persondatapolitik.html#cookies">Læs mere</a></p>' +
       '<div class="samtykke-knapper">' +
-      '<button type="button" class="samtykke-valg" data-valg="nej">Nej tak</button>' +
-      '<button type="button" class="samtykke-valg" data-valg="ja">Ja, tæl besøget</button>' +
+      '<button type="button" class="samtykke-valg samtykke-ja" data-valg="ja">Ja, tæl besøget</button>' +
+      '<button type="button" class="samtykke-valg samtykke-nej" data-valg="nej">Nej tak</button>' +
       '</div>';
     boks.addEventListener('click', function (e) {
       var k = e.target.closest('[data-valg]');
