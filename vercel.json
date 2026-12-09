@@ -9,12 +9,12 @@
     {
       "source": "/book.html",
       "destination": "/#book",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/om-os.html",
       "destination": "/#om",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/eksempel-:navn",
